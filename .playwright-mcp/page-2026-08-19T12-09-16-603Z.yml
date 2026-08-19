@@ -1,0 +1,58 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - paragraph [ref=f1e5]: Demo Project
+      - heading "TaskBoard Lite" [level=1] [ref=f1e6]
+      - paragraph [ref=f1e7]: A tiny task manager for GitHub MCP demos
+  - main [ref=f1e8]:
+    - generic [ref=f1e9]:
+      - heading "Add a Task" [level=2] [ref=f1e10]
+      - generic [ref=f1e11]:
+        - generic [ref=f1e12]: Task title
+        - textbox "Task title" [ref=f1e13]:
+          - /placeholder: Enter a task title
+        - generic [ref=f1e14]: Category
+        - combobox "Category" [ref=f1e15]:
+          - option "General" [selected]
+          - option "Study"
+          - option "Work"
+          - option "Personal"
+        - button "Add Task" [ref=f1e16] [cursor=pointer]
+    - generic [ref=f1e17]:
+      - generic [ref=f1e18]:
+        - generic [ref=f1e19]:
+          - heading "Tasks" [level=2] [ref=f1e20]
+          - paragraph [ref=f1e21]: Manage your current task list
+        - generic [ref=f1e22]:
+          - generic [ref=f1e23]: Search tasks
+          - textbox "Search tasks" [ref=f1e24]:
+            - /placeholder: Search tasks...
+      - list [ref=f1e25]:
+        - listitem [ref=f1e26]:
+          - generic [ref=f1e27]:
+            - checkbox [ref=f1e28]
+            - generic [ref=f1e29]:
+              - paragraph [ref=f1e30]: Test localStorage persistence
+              - paragraph [ref=f1e31]: "Category: Work"
+          - button "Delete" [ref=f1e32] [cursor=pointer]
+        - listitem [ref=f1e33]:
+          - generic [ref=f1e34]:
+            - checkbox [ref=f1e35]
+            - generic [ref=f1e36]:
+              - paragraph [ref=f1e37]: Prepare GitHub MCP demo
+              - paragraph [ref=f1e38]: "Category: Work"
+          - button "Delete" [ref=f1e39] [cursor=pointer]
+        - listitem [ref=f1e40]:
+          - generic [ref=f1e41]:
+            - checkbox [checked] [ref=f1e42]
+            - generic [ref=f1e43]:
+              - paragraph [ref=f1e44]: Review Claude Code prompts
+              - paragraph [ref=f1e45]: "Category: Study"
+          - button "Delete" [ref=f1e46] [cursor=pointer]
+        - listitem [ref=f1e47]:
+          - generic [ref=f1e48]:
+            - checkbox [ref=f1e49]
+            - generic [ref=f1e50]:
+              - paragraph [ref=f1e51]: Plan next video outline
+              - paragraph [ref=f1e52]: "Category: Personal"
+          - button "Delete" [ref=f1e53] [cursor=pointer]

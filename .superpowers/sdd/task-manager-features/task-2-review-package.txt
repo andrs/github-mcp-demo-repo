@@ -1,0 +1,36 @@
+TASK 2 REVIEW PACKAGE
+=====================
+
+Commit Range: 11b11be..41b841e
+Commits:
+- 41b841e feat: add priority dropdown and due date input to task form
+
+DIFF
+====
+
+diff --git a/index.html b/index.html
+index 144cda8..bab8845 100755
+--- a/index.html
++++ b/index.html
+@@ -36,6 +36,21 @@
+             <option value="Personal">Personal</option>
+           </select>
+
++          <label for="task-priority">Priority</label>
++          <select id="task-priority" name="taskPriority">
++            <option value="Low">Low</option>
++            <option value="Medium" selected>Medium</option>
++            <option value="High">High</option>
++          </select>
++
++          <label for="task-due-date">Due Date</label>
++          <input
++            id="task-due-date"
++            name="taskDueDate"
++            type="text"
++            placeholder="YYYY-MM-DD"
++          />
++
+           <button type="submit">Add Task</button>
+         </form>
+       </section>

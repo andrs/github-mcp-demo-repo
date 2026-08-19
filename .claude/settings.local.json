@@ -12,7 +12,12 @@
       "mcp__playwright__browser_take_screenshot",
       "mcp__playwright__browser_snapshot",
       "mcp__playwright__browser_type",
-      "mcp__playwright__browser_click"
+      "mcp__playwright__browser_click",
+      "mcp__playwright__browser_find",
+      "Bash(pkill *)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'feat: add filter control UI and state management *)",
+      "Bash(git commit -m 'feat: implement filtering and sorting logic *)"
     ]
   }
 }

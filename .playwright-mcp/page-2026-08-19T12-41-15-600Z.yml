@@ -1,0 +1,65 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - paragraph [ref=f2e5]: Demo Project
+      - heading "TaskBoard Lite" [level=1] [ref=f2e6]
+      - paragraph [ref=f2e7]: A tiny task manager for GitHub MCP demos
+  - main [ref=f2e8]:
+    - generic [ref=f2e9]:
+      - heading "Add a Task" [level=2] [ref=f2e10]
+      - generic [ref=f2e11]:
+        - generic [ref=f2e12]: Task title
+        - textbox "Task title" [ref=f2e13]:
+          - /placeholder: Enter a task title
+        - generic [ref=f2e14]: Category
+        - combobox "Category" [ref=f2e15]:
+          - option "General" [selected]
+          - option "Study"
+          - option "Work"
+          - option "Personal"
+        - generic [ref=f2e16]: Priority
+        - combobox "Priority" [ref=f2e17]:
+          - option "Low"
+          - option "Medium" [selected]
+          - option "High"
+        - generic [ref=f2e18]: Due Date
+        - textbox "Due Date" [ref=f2e19]:
+          - /placeholder: YYYY-MM-DD
+        - button "Add Task" [ref=f2e20] [cursor=pointer]
+    - generic [ref=f2e21]:
+      - generic [ref=f2e22]:
+        - generic [ref=f2e23]:
+          - heading "Tasks" [level=2] [ref=f2e24]
+          - paragraph [ref=f2e25]: Manage your current task list
+        - generic [ref=f2e26]:
+          - generic [ref=f2e27]: Search tasks
+          - textbox "Search tasks" [ref=f2e28]:
+            - /placeholder: Search tasks...
+      - list [ref=f2e29]:
+        - listitem [ref=f2e30]:
+          - generic [ref=f2e31]:
+            - checkbox [ref=f2e32]
+            - generic [ref=f2e33]:
+              - paragraph [ref=f2e34]: Prepare GitHub MCP demo
+              - paragraph [ref=f2e35]: "Category: Work"
+              - generic [ref=f2e36]: Medium
+              - generic [ref=f2e37]: "Due: 2026-08-26"
+          - button "Delete" [ref=f2e38] [cursor=pointer]
+        - listitem [ref=f2e39]:
+          - generic [ref=f2e40]:
+            - checkbox [checked] [ref=f2e41]
+            - generic [ref=f2e42]:
+              - paragraph [ref=f2e43]: Review Claude Code prompts
+              - paragraph [ref=f2e44]: "Category: Study"
+              - generic [ref=f2e45]: Medium
+              - generic [ref=f2e46]: "Due: 2026-08-26"
+          - button "Delete" [ref=f2e47] [cursor=pointer]
+        - listitem [ref=f2e48]:
+          - generic [ref=f2e49]:
+            - checkbox [ref=f2e50]
+            - generic [ref=f2e51]:
+              - paragraph [ref=f2e52]: Plan next video outline
+              - paragraph [ref=f2e53]: "Category: Personal"
+              - generic [ref=f2e54]: Medium
+              - generic [ref=f2e55]: "Due: 2026-08-26"
+          - button "Delete" [ref=f2e56] [cursor=pointer]
