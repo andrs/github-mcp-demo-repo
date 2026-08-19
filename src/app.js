@@ -10,7 +10,23 @@ const STORAGE_KEY = "tasks";
 
 function loadTasks() {
   const saved = localStorage.getItem(STORAGE_KEY);
-  return saved ? JSON.parse(saved) : [...initialTasks];
+  const tasks = saved ? JSON.parse(saved) : [...initialTasks];
+
+  // Backward compatibility: add missing priority and dueDate fields
+  const today = new Date();
+  const defaultDueDate = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+  const defaultDueDateStr = defaultDueDate.toISOString().split('T')[0];
+
+  const enrichedTasks = tasks.map(task => ({
+    ...task,
+    priority: task.priority || "Medium",
+    dueDate: task.dueDate || defaultDueDateStr
+  }));
+
+  // Save enriched tasks back to localStorage to keep it clean
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(enrichedTasks));
+
+  return enrichedTasks;
 }
 
 function saveTasks() {
