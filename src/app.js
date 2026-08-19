@@ -34,6 +34,32 @@ function saveTasks() {
 }
 
 let tasks = loadTasks();
+let currentEditingTaskId = null;
+
+function enterEditMode(taskId) {
+  // Exit previous edit mode if one is active
+  if (currentEditingTaskId !== null) {
+    exitEditMode();
+  }
+
+  currentEditingTaskId = taskId;
+  renderTasks();
+}
+
+function exitEditMode() {
+  currentEditingTaskId = null;
+  renderTasks();
+}
+
+function confirmEdit(taskId, updates) {
+  const task = tasks.find(t => t.id === taskId);
+  if (task) {
+    Object.assign(task, updates);
+    saveTasks();
+    exitEditMode();
+  }
+}
+
 let searchTerm = "";
 
 function renderTasks() {
