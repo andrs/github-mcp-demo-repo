@@ -83,12 +83,14 @@ function renderTasks() {
   });
 }
 
-function addTask(title, category) {
+function addTask(title, category, priority, dueDate) {
   const newTask = {
     id: Date.now(),
     title,
     category,
-    completed: false
+    completed: false,
+    priority,
+    dueDate
   };
 
   tasks.unshift(newTask);
@@ -118,14 +120,29 @@ taskForm.addEventListener("submit", (event) => {
 
   const title = taskTitleInput.value.trim();
   const category = taskCategorySelect.value;
+  const priority = document.getElementById("task-priority").value;
+  const dueDate = document.getElementById("task-due-date").value.trim();
 
   if (!title) {
     alert("Please enter a task title.");
     return;
   }
 
-  addTask(title, category);
+  if (!dueDate) {
+    alert("Please enter a due date (YYYY-MM-DD).");
+    return;
+  }
+
+  // Validate due date format
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) {
+    alert("Please enter a valid date (YYYY-MM-DD).");
+    return;
+  }
+
+  addTask(title, category, priority, dueDate);
   taskForm.reset();
+  // Reset priority to Medium after submission
+  document.getElementById("task-priority").value = "Medium";
 });
 
 searchInput.addEventListener("input", (event) => {
