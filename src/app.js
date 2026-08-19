@@ -36,6 +36,19 @@ function saveTasks() {
 let tasks = loadTasks();
 let currentEditingTaskId = null;
 
+let filterState = {
+  priority: "",
+  status: "",
+  sortBy: ""
+};
+
+function applyFilters(priority, status, sortBy) {
+  filterState.priority = priority;
+  filterState.status = status;
+  filterState.sortBy = sortBy;
+  renderTasks();
+}
+
 function enterEditMode(taskId) {
   // Exit previous edit mode if one is active
   if (currentEditingTaskId !== null) {
@@ -270,6 +283,22 @@ taskForm.addEventListener("submit", (event) => {
 searchInput.addEventListener("input", (event) => {
   searchTerm = event.target.value;
   renderTasks();
+});
+
+const filterPrioritySelect = document.getElementById("filter-priority");
+const filterStatusSelect = document.getElementById("filter-status");
+const sortBySelect = document.getElementById("sort-by");
+
+filterPrioritySelect.addEventListener("change", (event) => {
+  applyFilters(event.target.value, filterState.status, filterState.sortBy);
+});
+
+filterStatusSelect.addEventListener("change", (event) => {
+  applyFilters(filterState.priority, event.target.value, filterState.sortBy);
+});
+
+sortBySelect.addEventListener("change", (event) => {
+  applyFilters(filterState.priority, filterState.status, event.target.value);
 });
 
 renderTasks();

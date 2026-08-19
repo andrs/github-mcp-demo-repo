@@ -72,6 +72,30 @@
           </div>
         </div>
 
+        <div class="filter-controls">
+          <label for="filter-priority">Priority:</label>
+          <select id="filter-priority">
+            <option value="">All</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+
+          <label for="filter-status">Status:</label>
+          <select id="filter-status">
+            <option value="">All</option>
+            <option value="active">Active</option>
+            <option value="completed">Completed</option>
+          </select>
+
+          <label for="sort-by">Sort By:</label>
+          <select id="sort-by">
+            <option value="">None</option>
+            <option value="due-date">Due Date (earliest first)</option>
+            <option value="priority">Priority (High → Low)</option>
+          </select>
+        </div>
+
         <ul id="task-list" class="task-list"></ul>
       </section>
     </main>

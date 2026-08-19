@@ -1,0 +1,88 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - paragraph [ref=f3e5]: Demo Project
+      - heading "TaskBoard Lite" [level=1] [ref=f3e6]
+      - paragraph [ref=f3e7]: A tiny task manager for GitHub MCP demos
+  - main [ref=f3e8]:
+    - generic [ref=f3e9]:
+      - heading "Add a Task" [level=2] [ref=f3e10]
+      - generic [ref=f3e11]:
+        - generic [ref=f3e12]: Task title
+        - textbox "Task title" [ref=f3e13]:
+          - /placeholder: Enter a task title
+        - generic [ref=f3e14]: Category
+        - combobox "Category" [ref=f3e15]:
+          - option "General" [selected]
+          - option "Study"
+          - option "Work"
+          - option "Personal"
+        - generic [ref=f3e16]: Priority
+        - combobox "Priority" [ref=f3e17]:
+          - option "Low"
+          - option "Medium" [selected]
+          - option "High"
+        - generic [ref=f3e18]: Due Date
+        - textbox "Due Date" [ref=f3e19]:
+          - /placeholder: YYYY-MM-DD
+        - button "Add Task" [ref=f3e20] [cursor=pointer]
+    - generic [ref=f3e21]:
+      - generic [ref=f3e22]:
+        - generic [ref=f3e23]:
+          - heading "Tasks" [level=2] [ref=f3e24]
+          - paragraph [ref=f3e25]: Manage your current task list
+        - generic [ref=f3e26]:
+          - generic [ref=f3e27]: Search tasks
+          - textbox "Search tasks" [ref=f3e28]:
+            - /placeholder: Search tasks...
+      - generic [ref=f3e29]:
+        - text: "Priority:"
+        - combobox "Priority:" [ref=f3e30]:
+          - option "All" [selected]
+          - option "Low"
+          - option "Medium"
+          - option "High"
+        - text: "Status:"
+        - combobox "Status:" [ref=f3e31]:
+          - option "All" [selected]
+          - option "Active"
+          - option "Completed"
+        - text: "Sort By:"
+        - combobox "Sort By:" [ref=f3e32]:
+          - option "None" [selected]
+          - option "Due Date (earliest first)"
+          - option "Priority (High → Low)"
+      - list [ref=f3e33]:
+        - listitem [ref=f3e34]:
+          - generic [ref=f3e35]:
+            - checkbox [ref=f3e36]
+            - generic [ref=f3e37]:
+              - paragraph [ref=f3e38]: Prepare GitHub MCP demo
+              - paragraph [ref=f3e39]: "Category: Work"
+              - generic [ref=f3e40]: Medium
+              - generic [ref=f3e41]: "Due: 2026-08-26"
+          - generic [ref=f3e42]:
+            - button "Edit" [ref=f3e43] [cursor=pointer]
+            - button "Delete" [ref=f3e44] [cursor=pointer]
+        - listitem [ref=f3e45]:
+          - generic [ref=f3e46]:
+            - checkbox [checked] [ref=f3e47]
+            - generic [ref=f3e48]:
+              - paragraph [ref=f3e49]: Review Claude Code prompts
+              - paragraph [ref=f3e50]: "Category: Study"
+              - generic [ref=f3e51]: Medium
+              - generic [ref=f3e52]: "Due: 2026-08-26"
+          - generic [ref=f3e53]:
+            - button "Edit" [ref=f3e54] [cursor=pointer]
+            - button "Delete" [ref=f3e55] [cursor=pointer]
+        - listitem [ref=f3e56]:
+          - generic [ref=f3e57]:
+            - checkbox [ref=f3e58]
+            - generic [ref=f3e59]:
+              - paragraph [ref=f3e60]: Plan next video outline
+              - paragraph [ref=f3e61]: "Category: Personal"
+              - generic [ref=f3e62]: Medium
+              - generic [ref=f3e63]: "Due: 2026-08-26"
+          - generic [ref=f3e64]:
+            - button "Edit" [ref=f3e65] [cursor=pointer]
+            - button "Delete" [ref=f3e66] [cursor=pointer]
