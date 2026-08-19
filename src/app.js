@@ -49,6 +49,39 @@ function applyFilters(priority, status, sortBy) {
   renderTasks();
 }
 
+function filterTasks() {
+  let filtered = [...tasks];
+
+  // Apply priority filter
+  if (filterState.priority) {
+    filtered = filtered.filter(t => t.priority === filterState.priority);
+  }
+
+  // Apply status filter
+  if (filterState.status === "active") {
+    filtered = filtered.filter(t => !t.completed);
+  } else if (filterState.status === "completed") {
+    filtered = filtered.filter(t => t.completed);
+  }
+
+  // Apply search filter
+  if (searchTerm) {
+    filtered = filtered.filter(t =>
+      t.title.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }
+
+  // Apply sorting
+  if (filterState.sortBy === "due-date") {
+    filtered.sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
+  } else if (filterState.sortBy === "priority") {
+    const priorityOrder = { "High": 0, "Medium": 1, "Low": 2 };
+    filtered.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);
+  }
+
+  return filtered;
+}
+
 function enterEditMode(taskId) {
   // Exit previous edit mode if one is active
   if (currentEditingTaskId !== null) {
@@ -76,9 +109,7 @@ function confirmEdit(taskId, updates) {
 let searchTerm = "";
 
 function renderTasks() {
-  const filteredTasks = tasks.filter((task) =>
-    task.title.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredTasks = filterTasks();
 
   taskList.innerHTML = "";
 
