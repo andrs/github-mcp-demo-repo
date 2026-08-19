@@ -8,6 +8,26 @@ const searchInput = document.getElementById("search-input");
 
 const STORAGE_KEY = "tasks";
 
+function loadTheme() {
+  const savedTheme = localStorage.getItem("theme") || "dark";
+  applyTheme(savedTheme);
+}
+
+function applyTheme(theme) {
+  if (theme === "light") {
+    document.documentElement.classList.add("light-mode");
+  } else {
+    document.documentElement.classList.remove("light-mode");
+  }
+  localStorage.setItem("theme", theme);
+}
+
+function toggleTheme() {
+  const currentTheme = localStorage.getItem("theme") || "dark";
+  const newTheme = currentTheme === "dark" ? "light" : "dark";
+  applyTheme(newTheme);
+}
+
 function loadTasks() {
   const saved = localStorage.getItem(STORAGE_KEY);
   const tasks = saved ? JSON.parse(saved) : [...initialTasks];
@@ -350,3 +370,7 @@ sortBySelect.addEventListener("change", (event) => {
 document.getElementById("clear-all-btn").addEventListener("click", clearAllTasks);
 
 renderTasks();
+
+loadTheme();
+
+document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
