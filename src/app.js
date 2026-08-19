@@ -65,8 +65,18 @@ function renderTasks() {
     meta.className = "task-meta";
     meta.textContent = `Category: ${task.category}`;
 
+    const badge = document.createElement("span");
+    badge.className = `priority-badge ${task.priority.toLowerCase()}`;
+    badge.textContent = task.priority;
+
+    const dueDate = document.createElement("span");
+    dueDate.className = "task-due-date";
+    dueDate.textContent = `Due: ${task.dueDate}`;
+
     content.appendChild(title);
     content.appendChild(meta);
+    content.appendChild(badge);
+    content.appendChild(dueDate);
 
     leftSide.appendChild(checkbox);
     leftSide.appendChild(content);

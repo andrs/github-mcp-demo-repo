@@ -158,3 +158,35 @@ h1 {
     align-items: stretch;
   }
 }
+
+.priority-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.priority-badge.high {
+  background: #ef4444;
+  color: white;
+}
+
+.priority-badge.medium {
+  background: #f59e0b;
+  color: white;
+}
+
+.priority-badge.low {
+  background: #94a3b8;
+  color: white;
+}
+
+.task-due-date {
+  display: inline-block;
+  margin-left: 12px;
+  font-size: 14px;
+  color: #94a3b8;
+}
