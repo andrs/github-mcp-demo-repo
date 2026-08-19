@@ -245,3 +245,19 @@ h1 {
   cursor: pointer;
   font-weight: 600;
 }
+
+.clear-all-btn {
+  width: 100%;
+  padding: 10px 14px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 10px;
+  background: #dc2626;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.clear-all-btn:hover {
+  background: #b91c1c;
+}

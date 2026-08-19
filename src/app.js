@@ -281,6 +281,21 @@ function deleteTask(taskId) {
   renderTasks();
 }
 
+function clearAllTasks() {
+  const confirmed = confirm("Are you sure you want to delete all tasks? This cannot be undone.");
+  if (confirmed) {
+    tasks = [];
+    saveTasks();
+    filterState = { priority: "", status: "", sortBy: "" };
+    document.getElementById("filter-priority").value = "";
+    document.getElementById("filter-status").value = "";
+    document.getElementById("sort-by").value = "";
+    searchTerm = "";
+    document.getElementById("search-input").value = "";
+    renderTasks();
+  }
+}
+
 taskForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -331,5 +346,7 @@ filterStatusSelect.addEventListener("change", (event) => {
 sortBySelect.addEventListener("change", (event) => {
   applyFilters(filterState.priority, filterState.status, event.target.value);
 });
+
+document.getElementById("clear-all-btn").addEventListener("click", clearAllTasks);
 
 renderTasks();
