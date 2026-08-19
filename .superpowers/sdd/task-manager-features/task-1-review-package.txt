@@ -1,0 +1,39 @@
+TASK 1 REVIEW PACKAGE
+=====================
+
+Commit Range: a19148b..11b11be
+Commits:
+- 11b11be feat: add backward compatibility for priority and dueDate in loadTasks()
+
+DIFF
+====
+
+diff --git a/src/app.js b/src/app.js
+index 77de42c..3499d70 100755
+--- a/src/app.js
++++ b/src/app.js
+@@ -10,7 +10,23 @@ const STORAGE_KEY = "tasks";
+
+ function loadTasks() {
+   const saved = localStorage.getItem(STORAGE_KEY);
+-  return saved ? JSON.parse(saved) : [...initialTasks];
++  const tasks = saved ? JSON.parse(saved) : [...initialTasks];
++
++  // Backward compatibility: add missing priority and dueDate fields
++  const today = new Date();
++  const defaultDueDate = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
++  const defaultDueDateStr = defaultDueDate.toISOString().split('T')[0];
++
++  const enrichedTasks = tasks.map(task => ({
++    ...task,
++    priority: task.priority || "Medium",
++    dueDate: task.dueDate || defaultDueDateStr
++  }));
++
++  // Save enriched tasks back to localStorage to keep it clean
++  localStorage.setItem(STORAGE_KEY, JSON.stringify(enrichedTasks));
++
++  return enrichedTasks;
+ }
+
+ function saveTasks() {

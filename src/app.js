@@ -76,44 +76,130 @@ function renderTasks() {
     const leftSide = document.createElement("div");
     leftSide.className = "task-left";
 
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.checked = task.completed;
-    checkbox.addEventListener("change", () => toggleTask(task.id));
+    if (currentEditingTaskId === task.id) {
+      // Edit mode: show form fields
+      const titleInput = document.createElement("input");
+      titleInput.type = "text";
+      titleInput.value = task.title;
+      titleInput.placeholder = "Task title";
 
-    const content = document.createElement("div");
+      const categorySelect = document.createElement("select");
+      ["General", "Study", "Work", "Personal"].forEach(cat => {
+        const option = document.createElement("option");
+        option.value = cat;
+        option.textContent = cat;
+        option.selected = cat === task.category;
+        categorySelect.appendChild(option);
+      });
 
-    const title = document.createElement("p");
-    title.className = task.completed ? "task-title completed" : "task-title";
-    title.textContent = task.title;
+      const prioritySelect = document.createElement("select");
+      ["Low", "Medium", "High"].forEach(p => {
+        const option = document.createElement("option");
+        option.value = p;
+        option.textContent = p;
+        option.selected = p === task.priority;
+        prioritySelect.appendChild(option);
+      });
 
-    const meta = document.createElement("p");
-    meta.className = "task-meta";
-    meta.textContent = `Category: ${task.category}`;
+      const dueDateInput = document.createElement("input");
+      dueDateInput.type = "text";
+      dueDateInput.value = task.dueDate;
+      dueDateInput.placeholder = "YYYY-MM-DD";
 
-    const badge = document.createElement("span");
-    badge.className = `priority-badge ${task.priority.toLowerCase()}`;
-    badge.textContent = task.priority;
+      const confirmBtn = document.createElement("button");
+      confirmBtn.className = "confirm-btn";
+      confirmBtn.textContent = "Confirm";
+      confirmBtn.addEventListener("click", () => {
+        const updates = {
+          title: titleInput.value.trim(),
+          category: categorySelect.value,
+          priority: prioritySelect.value,
+          dueDate: dueDateInput.value.trim()
+        };
+        if (!updates.title) {
+          alert("Please enter a task title.");
+          return;
+        }
+        if (!updates.dueDate || !/^\d{4}-\d{2}-\d{2}$/.test(updates.dueDate)) {
+          alert("Please enter a valid date (YYYY-MM-DD).");
+          return;
+        }
+        confirmEdit(task.id, updates);
+      });
 
-    const dueDate = document.createElement("span");
-    dueDate.className = "task-due-date";
-    dueDate.textContent = `Due: ${task.dueDate}`;
+      const cancelBtn = document.createElement("button");
+      cancelBtn.className = "cancel-btn";
+      cancelBtn.textContent = "Cancel";
+      cancelBtn.addEventListener("click", () => {
+        exitEditMode();
+      });
 
-    content.appendChild(title);
-    content.appendChild(meta);
-    content.appendChild(badge);
-    content.appendChild(dueDate);
+      const actionsDiv = document.createElement("div");
+      actionsDiv.className = "edit-mode-actions";
+      actionsDiv.appendChild(confirmBtn);
+      actionsDiv.appendChild(cancelBtn);
 
-    leftSide.appendChild(checkbox);
-    leftSide.appendChild(content);
+      leftSide.innerHTML = "";
+      leftSide.appendChild(titleInput);
+      leftSide.appendChild(categorySelect);
+      leftSide.appendChild(prioritySelect);
+      leftSide.appendChild(dueDateInput);
 
-    const deleteButton = document.createElement("button");
-    deleteButton.className = "delete-btn";
-    deleteButton.textContent = "Delete";
-    deleteButton.addEventListener("click", () => deleteTask(task.id));
+      li.className = "task-item edit-mode";
+      li.appendChild(leftSide);
+      li.appendChild(actionsDiv);
+    } else {
+      // View mode: show task details and action buttons
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = task.completed;
+      checkbox.addEventListener("change", () => toggleTask(task.id));
 
-    li.appendChild(leftSide);
-    li.appendChild(deleteButton);
+      const content = document.createElement("div");
+
+      const title = document.createElement("p");
+      title.className = task.completed ? "task-title completed" : "task-title";
+      title.textContent = task.title;
+
+      const meta = document.createElement("p");
+      meta.className = "task-meta";
+      meta.textContent = `Category: ${task.category}`;
+
+      const badge = document.createElement("span");
+      badge.className = `priority-badge ${task.priority.toLowerCase()}`;
+      badge.textContent = task.priority;
+
+      const dueDate = document.createElement("span");
+      dueDate.className = "task-due-date";
+      dueDate.textContent = `Due: ${task.dueDate}`;
+
+      content.appendChild(title);
+      content.appendChild(meta);
+      content.appendChild(badge);
+      content.appendChild(dueDate);
+
+      leftSide.appendChild(checkbox);
+      leftSide.appendChild(content);
+
+      const editButton = document.createElement("button");
+      editButton.className = "edit-btn";
+      editButton.textContent = "Edit";
+      editButton.addEventListener("click", () => enterEditMode(task.id));
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "delete-btn";
+      deleteButton.textContent = "Delete";
+      deleteButton.addEventListener("click", () => deleteTask(task.id));
+
+      const actionsDiv = document.createElement("div");
+      actionsDiv.style.display = "flex";
+      actionsDiv.style.gap = "8px";
+      actionsDiv.appendChild(editButton);
+      actionsDiv.appendChild(deleteButton);
+
+      li.appendChild(leftSide);
+      li.appendChild(actionsDiv);
+    }
 
     taskList.appendChild(li);
   });

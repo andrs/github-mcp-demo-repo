@@ -1,0 +1,80 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - paragraph [ref=f1e5]: Demo Project
+      - heading "TaskBoard Lite" [level=1] [ref=f1e6]
+      - paragraph [ref=f1e7]: A tiny task manager for GitHub MCP demos
+  - main [ref=f1e8]:
+    - generic [ref=f1e9]:
+      - heading "Add a Task" [level=2] [ref=f1e10]
+      - generic [ref=f1e11]:
+        - generic [ref=f1e12]: Task title
+        - textbox "Task title" [ref=f1e13]:
+          - /placeholder: Enter a task title
+        - generic [ref=f1e14]: Category
+        - combobox "Category" [ref=f1e15]:
+          - option "General" [selected]
+          - option "Study"
+          - option "Work"
+          - option "Personal"
+        - generic [ref=f1e16]: Priority
+        - combobox "Priority" [ref=f1e17]:
+          - option "Low"
+          - option "Medium" [selected]
+          - option "High"
+        - generic [ref=f1e18]: Due Date
+        - textbox "Due Date" [ref=f1e19]:
+          - /placeholder: YYYY-MM-DD
+        - button "Add Task" [active] [ref=f1e20] [cursor=pointer]
+    - generic [ref=f1e21]:
+      - generic [ref=f1e22]:
+        - generic [ref=f1e23]:
+          - heading "Tasks" [level=2] [ref=f1e24]
+          - paragraph [ref=f1e25]: Manage your current task list
+        - generic [ref=f1e26]:
+          - generic [ref=f1e27]: Search tasks
+          - textbox "Search tasks" [ref=f1e28]:
+            - /placeholder: Search tasks...
+      - list [ref=f1e29]:
+        - listitem [ref=f1e93]:
+          - generic [ref=f1e94]:
+            - checkbox [ref=f1e95]
+            - generic [ref=f1e96]:
+              - paragraph [ref=f1e97]: Complete project report
+              - paragraph [ref=f1e98]: "Category: Work"
+          - button "Delete" [ref=f1e99] [cursor=pointer]
+        - listitem [ref=f1e100]:
+          - generic [ref=f1e101]:
+            - checkbox [ref=f1e102]
+            - generic [ref=f1e103]:
+              - paragraph [ref=f1e104]: Buy groceries
+              - paragraph [ref=f1e105]: "Category: General"
+          - button "Delete" [ref=f1e106] [cursor=pointer]
+        - listitem [ref=f1e107]:
+          - generic [ref=f1e108]:
+            - checkbox [ref=f1e109]
+            - generic [ref=f1e110]:
+              - paragraph [ref=f1e111]: Test localStorage persistence
+              - paragraph [ref=f1e112]: "Category: Work"
+          - button "Delete" [ref=f1e113] [cursor=pointer]
+        - listitem [ref=f1e114]:
+          - generic [ref=f1e115]:
+            - checkbox [ref=f1e116]
+            - generic [ref=f1e117]:
+              - paragraph [ref=f1e118]: Prepare GitHub MCP demo
+              - paragraph [ref=f1e119]: "Category: Work"
+          - button "Delete" [ref=f1e120] [cursor=pointer]
+        - listitem [ref=f1e121]:
+          - generic [ref=f1e122]:
+            - checkbox [checked] [ref=f1e123]
+            - generic [ref=f1e124]:
+              - paragraph [ref=f1e125]: Review Claude Code prompts
+              - paragraph [ref=f1e126]: "Category: Study"
+          - button "Delete" [ref=f1e127] [cursor=pointer]
+        - listitem [ref=f1e128]:
+          - generic [ref=f1e129]:
+            - checkbox [ref=f1e130]
+            - generic [ref=f1e131]:
+              - paragraph [ref=f1e132]: Plan next video outline
+              - paragraph [ref=f1e133]: "Category: Personal"
+          - button "Delete" [ref=f1e134] [cursor=pointer]

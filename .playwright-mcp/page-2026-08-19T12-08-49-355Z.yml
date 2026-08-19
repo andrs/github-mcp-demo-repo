@@ -1,0 +1,51 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - paragraph [ref=e5]: Demo Project
+      - heading "TaskBoard Lite" [level=1] [ref=e6]
+      - paragraph [ref=e7]: A tiny task manager for GitHub MCP demos
+  - main [ref=e8]:
+    - generic [ref=e9]:
+      - heading "Add a Task" [level=2] [ref=e10]
+      - generic [ref=e11]:
+        - generic [ref=e12]: Task title
+        - textbox "Task title" [ref=e13]:
+          - /placeholder: Enter a task title
+        - generic [ref=e14]: Category
+        - combobox "Category" [ref=e15]:
+          - option "General" [selected]
+          - option "Study"
+          - option "Work"
+          - option "Personal"
+        - button "Add Task" [ref=e16] [cursor=pointer]
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - generic [ref=e19]:
+          - heading "Tasks" [level=2] [ref=e20]
+          - paragraph [ref=e21]: Manage your current task list
+        - generic [ref=e22]:
+          - generic [ref=e23]: Search tasks
+          - textbox "Search tasks" [ref=e24]:
+            - /placeholder: Search tasks...
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - generic [ref=e27]:
+            - checkbox [ref=e28]
+            - generic [ref=e29]:
+              - paragraph [ref=e30]: Prepare GitHub MCP demo
+              - paragraph [ref=e31]: "Category: Work"
+          - button "Delete" [ref=e32] [cursor=pointer]
+        - listitem [ref=e33]:
+          - generic [ref=e34]:
+            - checkbox [checked] [ref=e35]
+            - generic [ref=e36]:
+              - paragraph [ref=e37]: Review Claude Code prompts
+              - paragraph [ref=e38]: "Category: Study"
+          - button "Delete" [ref=e39] [cursor=pointer]
+        - listitem [ref=e40]:
+          - generic [ref=e41]:
+            - checkbox [ref=e42]
+            - generic [ref=e43]:
+              - paragraph [ref=e44]: Plan next video outline
+              - paragraph [ref=e45]: "Category: Personal"
+          - button "Delete" [ref=e46] [cursor=pointer]
