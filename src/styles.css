@@ -7,6 +7,17 @@
   --card-border: #273449;
   --input-bg: #0b1220;
   --input-border: #334155;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-danger-dark: #b91c1c;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-secondary: #6b7280;
+  --priority-high: #ef4444;
+  --priority-medium: #f59e0b;
+  --priority-low: #94a3b8;
 }
 
 html.light-mode {
@@ -18,6 +29,17 @@ html.light-mode {
   --card-border: #e5e7eb;
   --input-bg: #f3f4f6;
   --input-border: #d1d5db;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+  --color-danger-dark: #b91c1c;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-secondary: #6b7280;
+  --priority-high: #ef4444;
+  --priority-medium: #f59e0b;
+  --priority-low: #94a3b8;
 }
 
 * {
@@ -99,14 +121,14 @@ h1 {
   padding: 10px 14px;
   border: none;
   border-radius: 10px;
-  background: #3b82f6;
+  background: var(--color-primary);
   color: white;
   cursor: pointer;
   font-weight: 600;
 }
 
 .delete-btn {
-  background: #ef4444;
+  background: var(--color-danger);
 }
 
 .tasks-header {
@@ -192,17 +214,17 @@ h1 {
 }
 
 .priority-badge.high {
-  background: #ef4444;
+  background: var(--priority-high);
   color: white;
 }
 
 .priority-badge.medium {
-  background: #f59e0b;
+  background: var(--priority-medium);
   color: white;
 }
 
 .priority-badge.low {
-  background: #94a3b8;
+  background: var(--priority-low);
   color: white;
 }
 
@@ -249,12 +271,12 @@ h1 {
 }
 
 .confirm-btn {
-  background: #10b981;
+  background: var(--color-success);
   color: white;
 }
 
 .cancel-btn {
-  background: #6b7280;
+  background: var(--color-secondary);
   color: white;
 }
 
@@ -262,7 +284,7 @@ h1 {
   padding: 6px 12px;
   border: none;
   border-radius: 8px;
-  background: #3b82f6;
+  background: var(--color-primary);
   color: white;
   cursor: pointer;
   font-weight: 600;
@@ -274,14 +296,14 @@ h1 {
   margin-top: 16px;
   border: none;
   border-radius: 10px;
-  background: #dc2626;
+  background: var(--color-danger);
   color: white;
   cursor: pointer;
   font-weight: 600;
 }
 
 .clear-all-btn:hover {
-  background: #b91c1c;
+  background: var(--color-danger-dark);
 }
 
 .theme-toggle {
